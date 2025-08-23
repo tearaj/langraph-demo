@@ -4,10 +4,7 @@ from typing import TypedDict, Optional, Literal
 
 from pydantic import BaseModel
 
-
-class Operation(str, Enum):
-	add = "add"
-	multiply = "multiply"
+from enums.Operation import Operation
 
 
 class AgentState(BaseModel):

@@ -1,20 +1,25 @@
-from langgraph.graph import StateGraph
-
-from state.AgentState import AgentState, calculator_node, Operation, log_output
+from graphs.ConditionalGraph import ConditionalGraph
+from graphs.MultiStageGraph import MultiStageGraph
+from state.AgentState import AgentState, Operation
+from state.ConditionalAgentState import ConditionalAgentState
 
 
 def main():
-	graph = StateGraph(AgentState)
-	graph.add_node("calculator", calculator_node)
-	graph.set_entry_point("calculator")
-	graph.add_node("logger", log_output)
-	graph.add_edge("calculator", "logger")
-	graph.set_finish_point("calculator")
-	app = graph.compile()
-	res = app.invoke(AgentState(nums=[1, 2, 3, 4], operation=Operation.multiply))
+	multi_stage_graph = MultiStageGraph()
+	conditional_graph = ConditionalGraph()
+	res = multi_stage_graph.compiled_graph.invoke(AgentState(nums=[1, 2, 3, 4], operation=Operation.multiply))
+	res2 = conditional_graph.compiled_graph.invoke(
+		ConditionalAgentState(number1=5, number2=10, operation=Operation.add))
 	print(res['output_str'])
-	graph_image = app.get_graph().draw_mermaid_png()
-	with open("graph.png", "wb") as fh:
+	print(res2['result'])
+	graph_image = multi_stage_graph.compiled_graph.get_graph().draw_mermaid_png()
+	write_file(graph_image, "multi_stage_graph.png")
+	graph_image2 = conditional_graph.compiled_graph.get_graph().draw_mermaid_png()
+	write_file(graph_image2, "conditional_graph.png")
+
+
+def write_file(graph_image, file_name):
+	with open("graph_images/" + file_name, "wb") as fh:
 		fh.write(graph_image)
 
 
