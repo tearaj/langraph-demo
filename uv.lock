@@ -235,6 +235,7 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "langgraph" },
+    { name = "pydantic" },
 ]
 
 [package.dev-dependencies]
@@ -245,7 +246,10 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "langgraph", specifier = ">=0.6.6" }]
+requires-dist = [
+    { name = "langgraph", specifier = ">=0.6.6" },
+    { name = "pydantic", specifier = ">=2.11.7" },
+]
 
 [package.metadata.requires-dev]
 dev = [
